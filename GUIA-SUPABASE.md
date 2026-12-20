@@ -1,11 +1,11 @@
 # Corner — como criar o banco no Supabase (uns 10 minutos)
 
-Isto é feito **uma vez só**, pelo dono dos dados (o professor), com o e-mail dele.
+Isto é feito **uma vez só**. O banco fica na **conta do Lucas** no Supabase (ocupa 1 das 2 vagas grátis da conta).
+O login do app é do professor: o Lucas cria o usuário dele no passo 4, com o e-mail e uma senha do professor.
 Não custa nada e não pede cartão.
 
-## 1. Criar a conta
-1. Entre em **supabase.com** e clique em **Start your project**.
-2. Crie a conta com o e-mail (ou com uma conta do GitHub).
+## 1. Entrar na conta
+Entre em **supabase.com** com a conta do Lucas (se ainda não tiver, *Start your project* e crie com o e-mail ou o GitHub).
 
 ## 2. Criar o projeto (o banco)
 1. Clique em **New project**.
@@ -20,7 +20,7 @@ Não custa nada e não pede cartão.
 3. Abra o arquivo `supabase/schema.sql` (vem junto com o app), copie **tudo** e cole ali.
 4. Clique em **Run**. Tem que aparecer *Success*.
 
-## 4. Criar o login do professor
+## 4. Criar o login do professor (o e-mail e a senha que ELE vai usar)
 1. Menu da esquerda: **Authentication → Users**.
 2. **Add user → Create new user**.
 3. Coloque o e-mail e uma senha (é essa que ele usa pra entrar no app).
@@ -36,7 +36,7 @@ Não custa nada e não pede cartão.
 2. Copie:
    - **Project URL** (algo como `https://abcdxyz.supabase.co`)
    - a chave **anon public** (ou **publishable key**, que começa com `sb_publishable_`)
-3. Mande esses dois para quem está instalando o app.
+3. No GitHub (repositório corner-boxe) → Settings → Secrets and variables → Actions → aba Variables, crie `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com esses valores e rode de novo o "Publicar" (aba Actions). Ou só cole os dois no chat do Claude.
 
 > ⚠️ **Nunca** mande a chave **service_role** / **secret**. Ela dá acesso total ao banco.
 > A chave *anon/publishable* pode ser pública: quem protege os dados são as regras de segurança criadas no passo 3 (cada professor só vê os próprios dados).
