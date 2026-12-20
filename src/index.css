@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-tinta: #16130f;
+  --color-papel: #f4f1ea;
+  --color-cartao: #ffffff;
+  --color-linha: #e3ddd1;
+  --color-apagado: #7a7266;
+  --color-luva: #c8102e;
+  --color-luva-escura: #9b0c23;
+  --color-ok: #1f7a4d;
+  --color-alerta: #b45309;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-titulo: 'Arial Black', 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-papel);
+  color: var(--color-tinta);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+/* 16px nos campos pra o iPhone não dar zoom */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.titulo {
+  font-family: var(--font-titulo);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}

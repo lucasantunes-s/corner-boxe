@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#16130f"/>
+  <path d="M0 0h512L0 512z" fill="#1f1b16"/>
+  <circle cx="256" cy="232" r="118" fill="#c8102e"/>
+  <text x="256" y="430" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="78" fill="#f4f1ea" letter-spacing="-2">CORNER</text>
+</svg>
