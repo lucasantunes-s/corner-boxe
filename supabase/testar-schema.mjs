@@ -14,6 +14,7 @@ await db.exec(`
   create function auth.uid() returns uuid language sql stable as
     $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
   create role authenticated;
+  create role anon;
   grant usage on schema auth to authenticated;
   grant execute on function auth.uid() to authenticated;
   insert into auth.users values ('${A}'), ('${B}');
@@ -21,7 +22,6 @@ await db.exec(`
 const sql = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8')
 await db.exec(sql)
 await db.exec(sql) // rodar 2x não pode quebrar
-await db.exec(`grant all on all tables in schema public to authenticated;`)
 
 const como = async (uid, q, params) => {
   await db.exec(`set role authenticated; select set_config('request.jwt.claim.sub', '${uid}', false);`)
